@@ -1,0 +1,165 @@
+/* Fuentes locales — sin CDNs externos (Plan §3.2) */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/spacegrotesk-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/spacegrotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrainsmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrainsmono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrainsmono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--surface-void);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--body-md);
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--betting-magenta);
+  color: var(--surface-void);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-grid);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+a {
+  color: var(--telemetry-cyan);
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+input, select {
+  font-family: var(--font-mono);
+  border: none;
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--telemetry-cyan);
+  outline-offset: 2px;
+}
+
+/* Utilidades tipográficas */
+.h-xl { font: 700 var(--headline-xl)/52px var(--font-headline); letter-spacing: -0.03em; }
+.h-lg { font: 700 var(--headline-lg)/40px var(--font-headline); letter-spacing: -0.02em; }
+.h-md { font: 600 var(--headline-md)/28px var(--font-headline); letter-spacing: -0.01em; }
+.h-sm { font: 600 var(--headline-sm)/24px var(--font-headline); }
+.data { font: 700 var(--data-mono-num)/32px var(--font-mono); letter-spacing: -0.02em; }
+.lbl-lg { font: 600 var(--label-lg)/18px var(--font-mono); letter-spacing: 0.05em; }
+.lbl-md { font: 500 var(--label-md)/16px var(--font-mono); letter-spacing: 0.08em; }
+.lbl-sm { font: 500 var(--label-sm)/14px var(--font-mono); letter-spacing: 0.1em; }
+.body-sm { font-size: var(--body-sm); line-height: 16px; }
+.mono { font-family: var(--font-mono); }
+.up { text-transform: uppercase; }
+.muted { color: var(--text-muted); }
+.ice { color: var(--text-ice); }
+.cyan { color: var(--telemetry-cyan); }
+.magenta { color: var(--betting-magenta); }
+.acid { color: var(--hazard-acid); }
+.blood { color: var(--danger-blood); }
+.success { color: var(--color-success); }
+.error-text { color: var(--color-error); }
+
+/* Colores de fondo */
+.bg-void { background: var(--surface-void); }
+.bg-asphalt { background: var(--surface-asphalt); }
+.bg-elevated { background: var(--surface-elevated); }
+
+/* Utilidades de alineación y layout */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.flex-col { display: flex; flex-direction: column; }
+.hidden { display: none !important; }
+.radar-svg { width: 100%; height: 100%; padding: 24px; }
+
+@media (max-width: 640px) {
+  .hidden-xxs { display: none; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse { animation: pulse 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

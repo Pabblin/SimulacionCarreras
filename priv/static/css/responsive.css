@@ -1,0 +1,92 @@
+/* Responsive: 360 / 768 / 1280 (Plan §9) */
+
+@media (min-width: 768px) {
+  .mobile-nav { display: none; }
+}
+
+@media (max-width: 767px) {
+  .shell-header-inner { padding: 0 var(--space-md); }
+  .brand-sub { display: none; }
+  .header-nav { display: none; }
+  .wallet-value { font-size: var(--headline-sm); }
+  main.shell-main { padding: var(--space-md); padding-bottom: calc(64px + var(--space-md)); }
+  .radar-wrap { height: 320px; }
+  .feed { max-height: 380px; }
+
+  /* El boleto pasa a panel desplegable inferior */
+  .boleto-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 56px;
+    top: auto;
+    width: 100%;
+    max-height: 60vh;
+    border-left: none;
+    border-top: 1px solid var(--betting-magenta);
+    z-index: 40;
+    transform: translateY(102%);
+    transition: transform 0.25s ease;
+  }
+  .boleto-panel.abierto { transform: translateY(0); }
+  .boleto-toggle-movil { display: inline-flex; }
+}
+
+@media (min-width: 768px) {
+  .boleto-toggle-movil { display: none; }
+}
+
+/* Header compacto en pantallas angostas: sin solapes */
+@media (max-width: 640px) {
+  .shell-header-inner { padding: 0 var(--space-sm); gap: var(--space-sm); }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand-title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wallet { padding: 2px 8px; gap: 4px; }
+  .wallet-value { font-size: 15px; line-height: 18px; }
+  .wallet .icon { display: none; }
+  .conn-pill { padding: 4px 6px; }
+  .header-right { gap: var(--space-sm); flex-shrink: 0; }
+}
+
+@media (max-width: 420px) {
+  .conn-pill { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .grid-2.split-6-6 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .grid-2.split-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.grid-3, .grid-4 { display: grid; gap: var(--space-md); }
+@media (max-width: 767px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* Guardas anti-desbordamiento horizontal en móvil */
+@media (max-width: 767px) {
+  html, body { overflow-x: hidden; max-width: 100vw; }
+  main.shell-main { max-width: 100vw; padding-left: var(--space-sm); padding-right: var(--space-sm); }
+  main.shell-main > * { min-width: 0; }
+  .card, .grid-2, .grid-3, .grid-4 { max-width: 100%; min-width: 0; }
+  .card > * { min-width: 0; }
+  .select { min-width: 0; width: 100%; }
+  /* Alertas y filas de mercado apiladas: robustas sin dependencias de shrink */
+  .alert { display: block; }
+  .alert .icon { margin-bottom: 4px; }
+  .sel-row { display: block; padding: 8px; }
+  .sel-row .nombre { display: block; margin-bottom: 6px; }
+  .sel-row .odds-btn { width: 100%; justify-content: space-between; }
+  .boleto-item { padding-right: 34px; }
+}

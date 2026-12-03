@@ -1,0 +1,55 @@
+:root {
+  /* Paleta canónica — Plan Frontend v2 §3.1 */
+  --hazard-acid: #FFE600;
+  --betting-magenta: #FF00AA;
+  --telemetry-cyan: #00F0FF;
+  --surface-asphalt: #12121A;
+  --surface-elevated: #1A1A26;
+  --border-grid: #242436;
+  --text-primary: #F4F4F8;
+  --text-secondary: #A5A5B5;
+  --color-error: #FF4D6D;
+  --color-success: #35D07F;
+
+  /* Superficies y acentos extendidos (de las maquetas) */
+  --surface-void: #0A0A0F;
+  --text-ice: #E8E8F0;
+  --text-muted: #8A8A9A;
+  --danger-blood: #FF003C;
+  --betting-magenta-soft: rgba(255, 0, 170, 0.15);
+  --telemetry-cyan-dim: rgba(0, 240, 255, 0.2);
+
+  /* Tipografía */
+  --font-headline: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Escala tipográfica */
+  --headline-xl: 48px;
+  --headline-lg: 36px;
+  --headline-md: 24px;
+  --headline-sm: 20px;
+  --data-mono-num: 28px;
+  --label-lg: 14px;
+  --label-md: 12px;
+  --label-sm: 10px;
+  --body-md: 14px;
+  --body-sm: 12px;
+
+  /* Espaciado */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Radios */
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+
+  /* Sombras neón */
+  --glow-magenta: 0 0 12px #FF00AA;
+  --glow-cyan: 0 0 8px #00F0FF;
+  --glow-blood: 0 0 10px #FF003C;
+  --glow-acid: 0 0 10px #FFE600;
+}

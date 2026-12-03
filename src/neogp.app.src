@@ -1,0 +1,18 @@
+{application, neogp,
+ [{description, "Neo-Tokyo GP Backend"},
+  {vsn, "0.1.0"},
+  {registered, []},
+  {mod, {neogp_app, []}},
+  {applications,
+   [kernel,
+    stdlib,
+    cowboy,
+    prometheus,
+    recon
+   ]},
+  {env,[]},
+  {modules, []},
+  {licenses, ["Apache-2.0"]},
+  {links, []}
+ ]}.
+

@@ -1,0 +1,39 @@
+[
+    #{id => <<"shinjuku-9">>,
+      nombre => <<"Shinjuku-9 Expressway">>,
+      longitud_m => 6840,
+      vueltas_default => 15,
+      sectores => [
+          #{id => 1, longitud_m => 2200, tipo => recta},
+          #{id => 2, longitud_m => 2400, tipo => curvas_rapidas},
+          #{id => 3, longitud_m => 2240, tipo => chicana}
+      ],
+      grip_base => 100,
+      clima_default => <<"seco">>
+    },
+    #{id => <<"neo-shibuya">>,
+      nombre => <<"Neo-Shibuya Underground">>,
+      longitud_m => 8200,
+      vueltas_default => 12,
+      sectores => [
+          #{id => 1, longitud_m => 2800, tipo => tunel_recto},
+          #{id => 2, longitud_m => 2700, tipo => horquillas},
+          #{id => 3, longitud_m => 2700, tipo => subida}
+      ],
+      grip_base => 95,
+      clima_default => <<"seco">>
+    },
+    #{id => <<"minato">>,
+      nombre => <<"Minato Industrial Circuit">>,
+      longitud_m => 5400,
+      vueltas_default => 18,
+      sectores => [
+          #{id => 1, longitud_m => 1800, tipo => muelle},
+          #{id => 2, longitud_m => 1800, tipo => curvas_medias},
+          #{id => 3, longitud_m => 1800, tipo => horquilla}
+      ],
+      grip_base => 90,
+      clima_default => <<"seco">>
+    }
+].
+

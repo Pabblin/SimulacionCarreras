@@ -1,0 +1,20 @@
+[Unit]
+Description=Neo-Tokyo GP backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=neogp
+Group=neogp
+WorkingDirectory=/opt/neogp/current
+EnvironmentFile=/etc/neogp/neogp.env
+ExecStart=/opt/neogp/current/bin/neogp foreground
+ExecStop=/opt/neogp/current/bin/neogp stop
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=30
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
