@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>PROLOG · Bitácora</title>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+    <meta content="mobile_tab" name="shell-type">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link href="../css/variables.css" rel="stylesheet">
+    <link href="../css/styles.css" rel="stylesheet">
+    <link href="../css/components.css" rel="stylesheet">
+    <link href="../css/responsive.css" rel="stylesheet">
+  </head>
+  <body class="bg-surface-container-lowest text-on-surface flex flex-col min-h-screen selection:bg-secondary-container selection:text-on-secondary" data-page="bitacora">
+    <header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl pt-safe shadow-[0_1px_12px_rgba(0,0,0,0.5)] gemelo-header-bar">
+      <div class="gemelo-shell px-margin py-space-sm flex flex-col gap-space-xs">
+        <div class="flex items-center justify-between gap-space-sm">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-space-xs">
+              <span class="text-primary font-headline-sm tracking-wider uppercase truncate">GEMELO DIGITAL // CARRERAS PROLOG</span>
+            </div>
+            <div class="flex items-center gap-space-sm mt-0.5 flex-wrap">
+              <div id="hdr-etapa-badge" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-high">
+                <span class="material-symbols-outlined text-[13px] text-secondary-container">sensors</span>
+                <span class="font-label-sm text-label-sm uppercase text-secondary-container">CARGANDO</span>
+              </div>
+              <span id="hdr-ahora" class="font-label-md text-label-md text-secondary-container tabular-nums">ahora: —</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-sm flex-shrink-0">
+            <div class="text-right flex flex-col">
+              <span class="font-label-sm text-label-sm text-outline uppercase">SWI-PROLOG</span>
+              <span class="font-label-md text-label-md text-on-surface">Bitácora</span>
+            </div>
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-primary text-[18px]">reorder</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-space-xs">
+          <label class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline uppercase">
+            <span>Carrera</span>
+            <select id="ctrl-carrera" class="gemelo-control"></select>
+          </label>
+          <label class="inline-flex items-center gap-1 font-label-sm text-label-sm text-outline uppercase">
+            <span>Ahora (ms)</span>
+            <input id="ctrl-ahora" type="number" step="1000" inputmode="numeric" placeholder="hecho ahora/1" class="gemelo-control" style="width: 118px;">
+          </label>
+          <button id="ctrl-aplicar" type="button" class="gemelo-btn-primary">Ver instante</button>
+          <button id="ctrl-ahora-hecho" type="button" class="gemelo-btn-ghost">Hecho</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col relative w-full pt-header-offset pb-24 px-margin bg-surface-container-lowest">
+      <div class="gemelo-shell flex flex-col w-full gap-space-lg">
+        <!-- Sub-header de pulso telemétrico -->
+        <div class="flex items-center justify-between px-space-xs">
+          <div class="flex items-center gap-space-xs">
+            <span class="inline-block w-2 h-2 rounded-full bg-secondary-container animate-pulse shadow-[0_0_8px_#00e3fd]"></span>
+            <span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">LÍNEA DE TIEMPO DE EVENTOS</span>
+          </div>
+          <div id="bitacora-count" class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container text-secondary-container font-label-md text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-[13px]">database</span><span>— EVENTOS</span>
+          </div>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex items-center gap-space-xs overflow-x-auto pb-1 -mx-margin px-margin" id="log-filter-bar">
+          <button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded bg-secondary-container text-on-secondary shadow-[0_0_12px_rgba(0,227,253,0.35)] font-label-md text-label-md uppercase tracking-wider transition-all" data-filter="all" type="button">
+            <span>Todos</span><span id="filter-count-all" class="px-1.5 py-0.2 rounded-full bg-surface-variant text-on-surface font-label-sm text-label-sm">0</span>
+          </button>
+          <button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md uppercase tracking-wider transition-all" data-filter="valid" type="button">
+            <span>Válidos</span><span class="font-bold text-[#39FF88]">✓</span>
+          </button>
+          <button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md uppercase tracking-wider transition-all" data-filter="invalid" type="button">
+            <span>Inválidos</span><span class="font-bold text-[#FF3B5C]">✕</span>
+          </button>
+          <button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container text-outline hover:text-on-surface hover:bg-surface-container-high font-label-md text-label-md uppercase tracking-wider transition-all" data-filter="pending" type="button">
+            <span>En duda</span><span class="font-bold text-[#FFB800]">?</span>
+          </button>
+        </div>
+
+        <!-- Timeline Stream -->
+        <div id="bitacora-stream" class="relative flex flex-col gap-space-md pl-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-3 before:w-[1px] before:bg-surface-variant">
+          <div class="font-body-md text-body-md text-outline">Consultando eventos del gemelo…</div>
+        </div>
+
+        <!-- Instantes empatados: órdenes compatibles -->
+        <section class="flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between px-space-xs">
+            <div class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-[18px] text-tertiary">layers</span>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface tracking-wider uppercase font-semibold">
+                INSTANTES EMPATADOS: ÓRDENES COMPATIBLES
+              </h2>
+            </div>
+            <span id="secuencias-count" class="font-label-sm text-label-sm text-outline uppercase">0 GRUPOS</span>
+          </div>
+          <div id="bitacora-secuencias" class="flex flex-col gap-space-sm"></div>
+        </section>
+
+        <footer class="font-body-sm text-body-sm text-outline text-center py-space-sm">
+          El gemelo es SWI-Prolog: esta interfaz solo consulta y muestra. Ninguna regla del dominio vive aquí.
+        </footer>
+      </div>
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-1px_16px_rgba(0,0,0,0.6)]" data-active-classes="text-secondary-container">
+      <div class="gemelo-shell flex justify-around items-center h-16 px-space-xs">
+        <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-outline hover:text-on-surface transition-colors" data-path="pista" href="../index.html">
+          <span class="material-symbols-outlined text-[20px]">sports_score</span><span class="font-label-sm text-label-sm uppercase">Pista</span>
+        </a>
+        <a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] transition-colors text-secondary-container" data-path="bitacora" href="bitacora.html">
+          <span class="material-symbols-outlined text-[20px]">reorder</span><span class="font-label-sm text-label-sm uppercase">Bitácora</span>
+        </a>
+        <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-outline hover:text-on-surface transition-colors" data-path="apuestas" href="apuestas.html">
+          <span class="material-symbols-outlined text-[20px]">token</span><span class="font-label-sm text-label-sm uppercase">Apuestas</span>
+        </a>
+        <a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-outline hover:text-on-surface transition-colors" data-path="juez" href="juez.html">
+          <span class="material-symbols-outlined text-[20px]">balance</span><span class="font-label-sm text-label-sm uppercase">Juez</span>
+        </a>
+      </div>
+    </nav>
+
+    <script defer src="../js/utils/helpers.js"></script>
+    <script defer src="../js/utils/api.js"></script>
+    <script defer src="../js/components/navbar.js"></script>
+    <script defer src="../js/modules/bitacora.js"></script>
+    <script defer src="../js/main.js"></script>
+  </body>
+</html>

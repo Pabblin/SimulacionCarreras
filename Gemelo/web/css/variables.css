@@ -1,0 +1,93 @@
+/* ==========================================================================
+   PROLOG · Neo Tokyo — Gemelo Digital
+   variables.css · Tokens de diseño compartidos por toda la aplicación.
+   ========================================================================== */
+
+:root {
+  /* Superficies y fondos */
+  --color-background: #13131b;
+  --color-surface: #13131b;
+  --color-surface-dim: #13131b;
+  --color-surface-bright: #393842;
+  --color-surface-container-lowest: #0d0d16;
+  --color-surface-container-low: #1b1b23;
+  --color-surface-container: #1f1f27;
+  --color-surface-container-high: #292932;
+  --color-surface-container-highest: #34343d;
+  --color-surface-variant: #34343d;
+  --color-surface-tint: #ffb1c5;
+
+  /* Texto sobre superficies */
+  --color-on-background: #e4e1ed;
+  --color-on-surface: #e4e1ed;
+  --color-on-surface-variant: #e3bdc5;
+  --color-inverse-surface: #e4e1ed;
+  --color-inverse-on-surface: #302f39;
+  --color-outline: #aa8890;
+  --color-outline-variant: #5b3f46;
+
+  /* Primario (rosa) */
+  --color-primary: #ffb1c5;
+  --color-on-primary: #650030;
+  --color-primary-container: #ff4a90;
+  --color-on-primary-container: #590029;
+  --color-primary-fixed: #ffd9e1;
+  --color-primary-fixed-dim: #ffb1c5;
+  --color-on-primary-fixed: #3f001b;
+  --color-on-primary-fixed-variant: #8e0046;
+  --color-inverse-primary: #ba005d;
+
+  /* Secundario (cian) */
+  --color-secondary: #bdf4ff;
+  --color-on-secondary: #00363d;
+  --color-secondary-container: #00e3fd;
+  --color-on-secondary-container: #00616d;
+  --color-secondary-fixed: #9cf0ff;
+  --color-secondary-fixed-dim: #00daf3;
+  --color-on-secondary-fixed: #001f24;
+  --color-on-secondary-fixed-variant: #004f58;
+
+  /* Terciario (violeta) */
+  --color-tertiary: #d0bcff;
+  --color-on-tertiary: #3c0091;
+  --color-tertiary-container: #a078ff;
+  --color-on-tertiary-container: #340080;
+  --color-tertiary-fixed: #e9ddff;
+  --color-tertiary-fixed-dim: #d0bcff;
+  --color-on-tertiary-fixed: #23005c;
+  --color-on-tertiary-fixed-variant: #5516be;
+
+  /* Error */
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  /* Estados de auditoría (hex directos del diseño) */
+  --color-status-valid: #39ff88;
+  --color-status-invalid: #ff3b5c;
+  --color-status-pending: #ffb800;
+
+  /* Radios de borde */
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Espaciado */
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 0.75rem;
+  --spacing-space-lg: 1.25rem;
+  --spacing-space-xl: 1.75rem;
+  --spacing-gutter: 0.75rem;
+  --spacing-gutter-tablet: 1rem;
+  --spacing-gutter-desktop: 1.5rem;
+  --spacing-margin: 1rem;
+  --spacing-margin-tablet: 1.5rem;
+  --spacing-margin-desktop: 2rem;
+
+  /* Familias tipográficas */
+  --font-jetbrains-mono: "JetBrains Mono", monospace;
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+}

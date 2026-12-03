@@ -1,0 +1,593 @@
+/* ==========================================================================
+   PROLOG · Neo Tokyo — Gemelo Digital
+   styles.css · Reset, estilos base, animaciones y utilidades de diseño.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · Reset (equivale al "preflight" base)
+   -------------------------------------------------------------------------- */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: #e5e7eb;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  line-height: inherit;
+}
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+[type="button"] {
+  -webkit-appearance: button;
+  background-color: transparent;
+  background-image: none;
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: default;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  vertical-align: middle;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------------
+   2 · Estilos base de las pantallas
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+/* Márgenes seguros para móviles con notch */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* El contenido de <main> no necesita separadores en sus extremos */
+main > :first-child {
+  margin-top: 0 !important;
+}
+
+main > :last-child {
+  margin-bottom: 0 !important;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3 · Visualización y estructura
+   -------------------------------------------------------------------------- */
+
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.inline-block { display: inline-block; }
+.grid { display: grid; }
+.hidden { display: none; }
+
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1 1 0%; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-wrap { flex-wrap: wrap; }
+
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.items-baseline { align-items: baseline; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+
+.justify-around { justify-content: space-around; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+
+.self-start { align-self: flex-start; }
+
+/* --------------------------------------------------------------------------
+   4 · Posicionamiento
+   -------------------------------------------------------------------------- */
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+
+.inset-x-0 { left: 0; right: 0; }
+.top-0 { top: 0; }
+.top-1\/2 { top: 50%; }
+.-translate-y-1\/2 { transform: translateY(-50%); }
+.top-3\.5 { top: 0.875rem; }
+.bottom-0 { bottom: 0; }
+.-left-\[29px\] { left: -29px; }
+.right-space-sm { right: var(--spacing-space-sm); }
+
+.z-50 { z-index: 50; }
+
+/* --------------------------------------------------------------------------
+   5 · Tamaños
+   -------------------------------------------------------------------------- */
+
+.w-1\.5 { width: 0.375rem; }
+.w-2 { width: 0.5rem; }
+.w-6 { width: 1.5rem; }
+.w-8 { width: 2rem; }
+.w-9 { width: 2.25rem; }
+.w-10 { width: 2.5rem; }
+.w-16 { width: 4rem; }
+.w-\[14px\] { width: 14px; }
+.w-full { width: 100%; }
+
+.h-1\.5 { height: 0.375rem; }
+.h-2 { height: 0.5rem; }
+.h-6 { height: 1.5rem; }
+.h-8 { height: 2rem; }
+.h-9 { height: 2.25rem; }
+.h-10 { height: 2.5rem; }
+.h-16 { height: 4rem; }
+.h-20 { height: 5rem; }
+.h-\[14px\] { height: 14px; }
+.h-full { height: 100%; }
+
+.min-w-0 { min-width: 0px; }
+.min-w-\[56px\] { min-width: 56px; }
+.min-h-\[44px\] { min-height: 44px; }
+.min-h-screen { min-height: 100vh; }
+
+/* --------------------------------------------------------------------------
+   6 · Espaciado (margen, relleno y separaciones)
+   -------------------------------------------------------------------------- */
+
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-space-sm { margin-top: var(--spacing-space-sm); }
+.mt-space-xs { margin-top: var(--spacing-space-xs); }
+.-mx-margin {
+  margin-left: calc(var(--spacing-margin) * -1);
+  margin-right: calc(var(--spacing-margin) * -1);
+}
+
+.p-space-xs { padding: var(--spacing-space-xs); }
+.p-space-sm { padding: var(--spacing-space-sm); }
+.p-space-md { padding: var(--spacing-space-md); }
+
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-margin {
+  padding-left: var(--spacing-margin);
+  padding-right: var(--spacing-margin);
+}
+.px-space-xs {
+  padding-left: var(--spacing-space-xs);
+  padding-right: var(--spacing-space-xs);
+}
+.px-space-sm {
+  padding-left: var(--spacing-space-sm);
+  padding-right: var(--spacing-space-sm);
+}
+.px-space-md {
+  padding-left: var(--spacing-space-md);
+  padding-right: var(--spacing-space-md);
+}
+
+.py-0\.2 { padding-top: 0.05rem; padding-bottom: 0.05rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-space-sm {
+  padding-top: var(--spacing-space-sm);
+  padding-bottom: var(--spacing-space-sm);
+}
+
+.pt-20 { padding-top: 5rem; }
+.pt-space-xs { padding-top: var(--spacing-space-xs); }
+.pb-1 { padding-bottom: 0.25rem; }
+.pb-24 { padding-bottom: 6rem; }
+
+.pl-2 { padding-left: 0.5rem; }
+.pl-4 { padding-left: 1rem; }
+.pl-6 { padding-left: 1.5rem; }
+
+.gap-0\.5 { gap: 0.125rem; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-gutter { gap: var(--spacing-gutter); }
+.gap-space-xs { gap: var(--spacing-space-xs); }
+.gap-space-sm { gap: var(--spacing-space-sm); }
+.gap-space-md { gap: var(--spacing-space-md); }
+.gap-space-lg { gap: var(--spacing-space-lg); }
+
+/* --------------------------------------------------------------------------
+   7 · Tipografía
+   -------------------------------------------------------------------------- */
+
+.font-body-sm,
+.font-body-md,
+.font-body-lg,
+.font-label-sm,
+.font-label-md,
+.font-label-lg,
+.font-telemetry-display {
+  font-family: var(--font-jetbrains-mono);
+}
+
+.font-headline-sm,
+.font-headline-md,
+.font-headline-lg,
+.font-headline-xl,
+.font-headline-xl-mobile {
+  font-family: var(--font-space-grotesk);
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+.text-label-sm {
+  font-size: 9px;
+  line-height: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.text-label-md {
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.text-label-lg {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.text-body-sm {
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0em;
+  font-weight: 400;
+}
+.text-body-lg {
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+.text-headline-sm {
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+.text-headline-lg {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+.text-headline-xl {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+.text-headline-xl-mobile {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+.text-telemetry-display {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.text-\[10px\] { font-size: 10px; }
+.text-\[11px\] { font-size: 11px; }
+.text-\[12px\] { font-size: 12px; }
+.text-\[13px\] { font-size: 13px; }
+.text-\[14px\] { font-size: 14px; }
+.text-\[15px\] { font-size: 15px; }
+.text-\[16px\] { font-size: 16px; }
+.text-\[18px\] { font-size: 18px; }
+.text-\[20px\] { font-size: 20px; }
+.text-\[22px\] { font-size: 22px; }
+
+.font-normal { font-weight: 400; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+
+.leading-none { line-height: 1; }
+.leading-tight { line-height: 1.25; }
+.leading-snug { line-height: 1.375; }
+.leading-relaxed { line-height: 1.625; }
+
+.uppercase { text-transform: uppercase; }
+.text-right { text-align: right; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.break-all { word-break: break-all; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.select-none { user-select: none; }
+
+/* --------------------------------------------------------------------------
+   8 · Colores · fondos
+   -------------------------------------------------------------------------- */
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-error { background-color: var(--color-error); }
+.bg-error-container { background-color: var(--color-error-container); }
+.bg-tertiary { background-color: var(--color-tertiary); }
+.bg-secondary-container { background-color: var(--color-secondary-container); }
+.bg-secondary-fixed-dim { background-color: var(--color-secondary-fixed-dim); }
+
+.bg-surface-variant { background-color: var(--color-surface-variant); }
+.bg-surface-container { background-color: var(--color-surface-container); }
+.bg-surface-container-low { background-color: var(--color-surface-container-low); }
+.bg-surface-container-high { background-color: var(--color-surface-container-high); }
+.bg-surface-container-highest { background-color: var(--color-surface-container-highest); }
+.bg-surface-container-lowest { background-color: var(--color-surface-container-lowest); }
+.bg-surface-container-lowest\/90 {
+  background-color: color-mix(in srgb, var(--color-surface-container-lowest) 90%, transparent);
+}
+
+.bg-\[\#39FF88\] { background-color: var(--color-status-valid); }
+.bg-\[\#FF3B5C\] { background-color: var(--color-status-invalid); }
+.bg-\[\#FFB800\] { background-color: var(--color-status-pending); }
+.bg-\[\#39FF88\]\/10 {
+  background-color: color-mix(in srgb, var(--color-status-valid) 10%, transparent);
+}
+.bg-\[\#FF3B5C\]\/10 {
+  background-color: color-mix(in srgb, var(--color-status-invalid) 10%, transparent);
+}
+.bg-\[\#FFB800\]\/10 {
+  background-color: color-mix(in srgb, var(--color-status-pending) 10%, transparent);
+}
+.bg-secondary\/10 {
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+}
+.bg-tertiary-fixed\/20 {
+  background-color: color-mix(in srgb, var(--color-tertiary-fixed) 20%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   9 · Colores · texto
+   -------------------------------------------------------------------------- */
+
+.text-on-surface { color: var(--color-on-surface); }
+.text-on-primary { color: var(--color-on-primary); }
+.text-on-secondary { color: var(--color-on-secondary); }
+.text-outline { color: var(--color-outline); }
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-secondary-container { color: var(--color-secondary-container); }
+.text-secondary-fixed { color: var(--color-secondary-fixed); }
+.text-secondary-fixed-dim { color: var(--color-secondary-fixed-dim); }
+.text-tertiary { color: var(--color-tertiary); }
+.text-tertiary-fixed { color: var(--color-tertiary-fixed); }
+.text-error { color: var(--color-error); }
+
+.text-\[\#39FF88\] { color: var(--color-status-valid); }
+.text-\[\#FF3B5C\] { color: var(--color-status-invalid); }
+.text-\[\#FFB800\] { color: var(--color-status-pending); }
+
+/* --------------------------------------------------------------------------
+   10 · Bordes y radios
+   -------------------------------------------------------------------------- */
+
+.border-t { border-top-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-l-4 { border-left-width: 4px; }
+
+.border-surface-variant { border-color: var(--color-surface-variant); }
+.border-surface-variant\/40 {
+  border-color: color-mix(in srgb, var(--color-surface-variant) 40%, transparent);
+}
+.border-tertiary-fixed { border-color: var(--color-tertiary-fixed); }
+
+.rounded { border-radius: var(--radius); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* --------------------------------------------------------------------------
+   11 · Sombras, efectos y utilidades de interacción
+   -------------------------------------------------------------------------- */
+
+.shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.backdrop-blur-xl {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; }
+.pointer-events-none { pointer-events: none; }
+.cursor-pointer { cursor: pointer; }
+.appearance-none {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.opacity-40 { opacity: 0.4; }
+
+/* --------------------------------------------------------------------------
+   12 · Transiciones y animaciones
+   -------------------------------------------------------------------------- */
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-150 { transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

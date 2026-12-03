@@ -1,0 +1,212 @@
+/* ==========================================================================
+   PROLOG · Neo Tokyo — Gemelo Digital
+   components.css · Estilos de componentes UI, estados interactivos y vistas.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · Sombras y halos de componentes (Header, Navbar, Telemetry & Filtros)
+   -------------------------------------------------------------------------- */
+
+.shadow-\[0_1px_12px_rgba\(0\,0\,0\,0\.5\)\] {
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+.shadow-\[0_-1px_16px_rgba\(0\,0\,0\,0\.6\)\] {
+  box-shadow: 0 -1px 16px rgba(0, 0, 0, 0.6);
+}
+
+.shadow-\[0_0_8px_\#00e3fd\] {
+  box-shadow: 0 0 8px #00e3fd;
+}
+
+/* Filtro activo de la bitácora (se alterna por JS) */
+.shadow-\[0_0_12px_rgba\(0\,227\,253\,0\.35\)\] {
+  box-shadow: 0 0 12px rgba(0, 227, 253, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   2 · Estados interactivos de botones, tarjetas y selección
+   -------------------------------------------------------------------------- */
+
+.hover\:text-on-surface:hover { color: var(--color-on-surface); }
+.hover\:bg-surface-container-high:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.active\:bg-surface-container-high:active {
+  background-color: var(--color-surface-container-high);
+}
+.active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.selection\:bg-secondary-container::selection {
+  background-color: var(--color-secondary-container);
+}
+.selection\:text-on-secondary::selection {
+  color: var(--color-on-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   3 · Línea de tiempo de la bitácora (pseudoelemento ::before)
+   -------------------------------------------------------------------------- */
+
+.before\:content-\[\'\'\]::before { content: ""; }
+.before\:absolute::before { position: absolute; }
+.before\:left-\[11px\]::before { left: 11px; }
+.before\:top-2::before { top: 0.5rem; }
+.before\:bottom-3::before { bottom: 0.75rem; }
+.before\:w-\[1px\]::before { width: 1px; }
+.before\:bg-surface-variant::before {
+  background-color: var(--color-surface-variant);
+}
+
+/* --------------------------------------------------------------------------
+   4 · Vista Juez · Altura mínima de pantalla
+   -------------------------------------------------------------------------- */
+
+.page-juez {
+  min-height: max(884px, 100dvh);
+}
+
+/* --------------------------------------------------------------------------
+   5 · Controles del Gemelo (Carrera / Ahora ms), tablas y evidencia
+   -------------------------------------------------------------------------- */
+
+.gemelo-shell {
+  width: 100%;
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gemelo-header-bar {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-surface-variant) 70%, transparent);
+}
+
+.gemelo-control {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-surface-variant);
+  border-radius: var(--radius);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 11px;
+  line-height: 1.25;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.gemelo-control:focus {
+  outline: none;
+  border-color: var(--color-secondary-container);
+  box-shadow: 0 0 8px rgba(0, 227, 253, 0.25);
+}
+
+.gemelo-btn-primary {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary);
+  border-radius: var(--radius);
+  padding: 0.28rem 0.6rem;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: opacity 150ms ease, transform 100ms ease;
+}
+
+.gemelo-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.gemelo-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.gemelo-btn-ghost {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-outline);
+  border: 1px solid var(--color-surface-variant);
+  border-radius: var(--radius);
+  padding: 0.28rem 0.55rem;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.gemelo-btn-ghost:hover {
+  color: var(--color-on-surface);
+  border-color: var(--color-outline);
+}
+
+.pt-header-offset {
+  padding-top: 7.75rem;
+}
+
+@media (min-width: 640px) {
+  .pt-header-offset {
+    padding-top: 6.25rem;
+  }
+}
+
+.gemelo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 11px;
+}
+
+.gemelo-table th,
+.gemelo-table td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-surface-variant) 50%, transparent);
+  vertical-align: top;
+}
+
+.gemelo-table th {
+  color: var(--color-outline);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gemelo-details summary {
+  cursor: pointer;
+  color: var(--color-secondary-container);
+  font-family: var(--font-jetbrains-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.gemelo-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.gemelo-details ol {
+  margin-top: 0.35rem;
+  padding-left: 1.1rem;
+  list-style: decimal;
+  font-family: var(--font-jetbrains-mono);
+  font-size: 11px;
+  color: var(--color-outline);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.gemelo-details li {
+  margin: 0.2rem 0;
+  word-break: break-word;
+}

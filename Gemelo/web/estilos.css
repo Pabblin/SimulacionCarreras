@@ -1,0 +1,77 @@
+/* estilos.css — presentación del gemelo; ninguna regla del dominio aquí */
+:root {
+  --fondo: #12141c;
+  --tarjeta: #1b1f2c;
+  --texto: #e8eaf2;
+  --apagado: #9aa3b8;
+  --acento: #5ac8fa;
+  --ok: #58d68d;
+  --malo: #ff7070;
+  --duda: #ffcf70;
+  --borde: #2a3040;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+header {
+  padding: 16px 16px 8px;
+  border-bottom: 1px solid var(--borde);
+}
+h1 { margin: 0 0 10px; font-size: 20px; }
+h1 span { color: var(--apagado); font-weight: 400; font-size: 15px; }
+.controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controles label { display: flex; gap: 6px; align-items: center; color: var(--apagado); }
+select, input, button {
+  background: #232937; color: var(--texto);
+  border: 1px solid var(--borde); border-radius: 6px;
+  padding: 7px 10px; font-size: 14px;
+}
+input[type=number] { width: 140px; }
+button { cursor: pointer; border-color: var(--acento); }
+button.secundario { border-color: var(--borde); color: var(--apagado); }
+main {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  padding: 14px;
+}
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde); border-radius: 10px;
+  padding: 12px 14px; min-width: 0; overflow-wrap: anywhere;
+}
+.tarjeta h2 { margin: 0 0 10px; font-size: 15px; color: var(--acento); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { color: var(--apagado); font-weight: 500; }
+.etapa { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+.accion { color: var(--apagado); }
+.pill {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  font-size: 12px; border: 1px solid var(--borde); margin: 1px 2px 1px 0;
+}
+.pill.si { border-color: var(--ok); color: var(--ok); }
+.pill.no { border-color: var(--malo); color: var(--malo); }
+.pill.duda { border-color: var(--duda); color: var(--duda); }
+.pill.neutro { color: var(--apagado); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--apagado); }
+ol, ul { margin: 4px 0 4px 18px; padding: 0; }
+li { margin: 6px 0; }
+.fila { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+details { margin: 4px 0; }
+summary { cursor: pointer; color: var(--acento); font-size: 13px; }
+details ol { margin-top: 4px; max-height: 260px; overflow-y: auto; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.vacio { color: var(--apagado); font-style: italic; }
+footer {
+  padding: 12px 16px; color: var(--apagado); font-size: 12px;
+  border-top: 1px solid var(--borde);
+}
+@media (max-width: 820px) {
+  main { grid-template-columns: 1fr; padding: 10px; }
+  .tarjeta { padding: 10px 12px; }
+}

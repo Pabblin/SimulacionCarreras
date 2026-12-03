@@ -1,0 +1,10 @@
+/* ==========================================================================
+   PROLOG · Neo Tokyo — Gemelo Digital
+   responsive.css · Adaptaciones para tableta y pantallas medianas/grandes.
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:items-center { align-items: center; }
+  .sm\:self-auto { align-self: auto; }
+}
