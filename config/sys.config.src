@@ -1,0 +1,13 @@
+[
+  {neogp, [
+    {port, ${PORT:-8080}},
+    {admin_port, ${ADMIN_PORT:-9100}},
+    {admin_token, "${ADMIN_TOKEN:-cyberpunk2026}"},
+    {chaos_enabled, ${CHAOS_ENABLED:-true}},
+    {serve_static, ${SERVE_STATIC:-false}},
+    {data_dir, "${DATA_DIR:-/var/lib/neogp}"}
+  ]},
+  {kernel, [
+    {logger_level, info}
+  ]}
+].

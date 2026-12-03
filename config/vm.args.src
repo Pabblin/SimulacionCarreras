@@ -1,0 +1,6 @@
+-sname neogp
+-setcookie ${RELEASE_COOKIE:-neotokyocookie2026}
++K true
++A 32
++S 2:2
+
