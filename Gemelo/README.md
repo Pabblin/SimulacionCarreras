@@ -83,8 +83,6 @@ gemelo/
 │           ├── api.js      Cliente HTTP y estado ?carrera=&ahora=.
 │           └── helpers.js  Formato de términos Prolog y veredictos visuales.
 ├── README.md              Resumen de despliegue y correcciones de auditoría.
-├── SUPUESTOS.md           Decisiones que el enunciado no fija (S1–S15).
-└── DOCUMENTACION.md       Este documento.
 ```
 
 `web/app.js` y `web/estilos.css` son archivos heredados que las páginas actuales
